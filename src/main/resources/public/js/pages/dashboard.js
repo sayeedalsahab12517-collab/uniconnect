@@ -41,7 +41,17 @@
   /** Shared skeleton: hero first (needs no data), then fill `body` once the data arrives. */
   function shell(container, ctx, subtitle) {
     var body = h('div', { class: 'stack' }, ui.skeleton(4));
-    container.appendChild(ui.hero(ctx.user, subtitle));
+    var heroEl = ui.hero(ctx.user, subtitle);
+    var videoWrap = h('div', { class: 'hero__video-wrap', aria: { hidden: 'true' } },
+      h('iframe', {
+        src: 'https://www.youtube-nocookie.com/embed/nlV0byZxMWE?autoplay=1&mute=1&loop=1&playlist=nlV0byZxMWE&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3',
+        title: 'Campus background video',
+        allow: 'autoplay; encrypted-media',
+        tabindex: '-1'
+      })
+    );
+    heroEl.insertBefore(videoWrap, heroEl.firstChild);
+    container.appendChild(heroEl);
     container.appendChild(body);
     return body;
   }

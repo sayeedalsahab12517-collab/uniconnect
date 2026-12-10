@@ -533,3 +533,25 @@ progress, [role="progressbar"] {
   }
   html { scroll-behavior: auto; }
 }
+/* ---- YouTube Background Video Layer in Hero Banner ---- */
+.hero__video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__video-wrap iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw; /* 16:9 aspect ratio */
+  min-height: 155%;
+  min-width: 177.77vh;
+  transform: translate(-50%, -50%) scale(1.18);
+  border: 0;
+  pointer-events: none;
+  filter: brightness(1.08) contrast(1.06);
+}
