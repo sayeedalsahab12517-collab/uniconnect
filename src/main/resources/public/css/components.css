@@ -861,3 +861,205 @@ body.has-modal { overflow: hidden; }
   animation-play-state: paused;
   transform: translate3d(0, -3px, 0) scale(1.06) !important;
 }
+/* ==========================================================================
+   Creative & Eye-Catching Animations for Inbox, Notices & Notifications
+   ========================================================================== */
+
+@keyframes uc-stack-flip-up {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(12deg) translate3d(0, 34px, 0) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(-2deg) translate3d(0, -4px, 0) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes uc-pinned-golden-aura {
+  0%, 100% {
+    box-shadow: 0 10px 26px -6px rgba(245, 158, 11, 0.25),
+                0 0 0 1.5px rgba(245, 158, 11, 0.55);
+  }
+  50% {
+    box-shadow: 0 16px 36px -6px rgba(245, 158, 11, 0.48),
+                0 0 18px rgba(245, 158, 11, 0.45);
+  }
+}
+
+@keyframes uc-unread-beacon {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.85);
+  }
+  50% {
+    transform: scale(1.35);
+    box-shadow: 0 0 0 8px rgba(37, 99, 235, 0);
+  }
+}
+
+@keyframes uc-envelope-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg) scale(1);
+    filter: drop-shadow(0 8px 14px rgba(37, 99, 235, 0.2));
+  }
+  50% {
+    transform: translate3d(0, -11px, 0) rotate(-2deg) scale(1.05);
+    filter: drop-shadow(0 18px 24px rgba(37, 99, 235, 0.35));
+  }
+}
+
+@keyframes uc-notif-slide {
+  0% {
+    opacity: 0;
+    transform: translate3d(-32px, 0, 0) scale(0.98);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(5px, 0, 0) scale(1.003);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* ---- 1. INBOX PAGE: Floating Envelope, Neon Inquiry Button & Thread Pulse ---- */
+.page-head .btn--primary {
+  animation: uc-cta-attention 2.4s ease-in-out infinite !important;
+}
+
+.empty__img {
+  animation: uc-envelope-float 3.4s ease-in-out infinite !important;
+}
+
+.layout-sidebar .card,
+.layout-sidebar .list__item {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(59, 130, 246, 0.32) !important;
+  animation: uc-stack-flip-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both,
+             uc-card-levitate 4.4s ease-in-out infinite !important;
+}
+
+/* ---- 2. ACADEMIC NOTICES PAGE: Golden Pinned Aura & 3D Stacked Cards ---- */
+.stack > .card,
+.stack > article {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(59, 130, 246, 0.28) !important;
+  animation: uc-stack-flip-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.32s ease,
+              border-color 0.3s ease !important;
+}
+
+.stack > *:nth-child(1) { animation-delay: 0.06s !important; }
+.stack > *:nth-child(2) { animation-delay: 0.16s !important; }
+.stack > *:nth-child(3) { animation-delay: 0.26s !important; }
+.stack > *:nth-child(4) { animation-delay: 0.36s !important; }
+.stack > *:nth-child(n+5) { animation-delay: 0.44s !important; }
+
+/* Animated Neon Top Bar on Notice Cards */
+.stack > .card::before,
+.stack > article::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #1d4ed8, #3b82f6, #f59e0b, #8b5cf6, #2563eb);
+  background-size: 300% 300%;
+  animation: uc-top-beam 3.5s ease infinite;
+}
+
+/* Special Golden Spotlight Aura for Pinned Notice */
+.card--pinned {
+  border-left: 5px solid #f59e0b !important;
+  animation: uc-stack-flip-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both,
+             uc-pinned-golden-aura 2.8s ease-in-out infinite !important;
+}
+
+.card--pinned::before {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24, #d97706, #fbbf24) !important;
+  background-size: 250% 250% !important;
+}
+
+.pin-mark {
+  animation: uc-gold-shimmer 2.2s ease-in-out infinite !important;
+}
+
+.stack > .card:hover,
+.stack > article:hover {
+  transform: translate3d(0, -8px, 0) scale(1.015) !important;
+  box-shadow: 0 20px 38px -10px rgba(30, 58, 138, 0.22),
+              0 0 20px rgba(59, 130, 246, 0.35) !important;
+  border-color: #2563eb !important;
+}
+
+/* ---- 3. NOTIFICATIONS & INBOX LISTS: Radar Beacons, Light Sweep & Row Lift ---- */
+.card--flush:has(.list),
+.list-wrap {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(59, 130, 246, 0.32) !important;
+  box-shadow: 0 16px 34px -10px rgba(15, 23, 42, 0.14) !important;
+}
+
+.card--flush:has(.list)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(59, 130, 246, 0.11) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+  animation: uc-table-sheen 5.5s ease-in-out infinite;
+}
+
+.list__item {
+  position: relative;
+  animation: uc-notif-slide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.25s ease,
+              box-shadow 0.25s ease !important;
+}
+
+.list__item:nth-child(1) { animation-delay: 0.08s !important; }
+.list__item:nth-child(2) { animation-delay: 0.18s !important; }
+.list__item:nth-child(3) { animation-delay: 0.28s !important; }
+.list__item:nth-child(4) { animation-delay: 0.38s !important; }
+.list__item:nth-child(n+5) { animation-delay: 0.46s !important; }
+
+/* Glowing Radar Dot on Unread Notifications & Messages */
+.list__item.is-unread .list__title::before {
+  width: 10px !important;
+  height: 10px !important;
+  background: #2563eb !important;
+  animation: uc-unread-beacon 1.8s infinite !important;
+}
+
+.list__item:hover {
+  background: linear-gradient(90deg, rgba(219, 234, 254, 0.72), rgba(239, 246, 255, 0.95)) !important;
+  transform: translate3d(8px, -2px, 0) scale(1.006) !important;
+  box-shadow: inset 5px 0 0 #2563eb, 0 10px 22px -6px rgba(37, 99, 235, 0.2) !important;
+  z-index: 1;
+}
+
+.list__item:hover .btn,
+.list__item:hover .link-button {
+  transform: translate3d(-3px, 0, 0) scale(1.06);
+  color: #1d4ed8;
+}
