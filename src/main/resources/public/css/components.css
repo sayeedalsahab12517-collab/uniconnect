@@ -683,3 +683,181 @@ body.has-modal { overflow: hidden; }
 .pill--gold {
   animation: uc-gold-shimmer 2.6s ease-in-out infinite !important;
 }
+/* ==========================================================================
+   Major Eye-Catching Animations for My Appointments, Tables & List Pages
+   ========================================================================== */
+
+@keyframes uc-table-rise {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) rotateX(10deg) translate3d(0, 32px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes uc-row-slide-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(4px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes uc-pill-active-glow {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(30, 58, 138, 0.35), 0 0 0 0 rgba(59, 130, 246, 0.65);
+  }
+  50% {
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.5), 0 0 0 7px rgba(59, 130, 246, 0);
+  }
+}
+
+@keyframes uc-status-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 14px 2px rgba(245, 158, 11, 0.4);
+  }
+}
+
+@keyframes uc-reschedule-breathe {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 14px 2px rgba(37, 99, 235, 0.45);
+  }
+}
+
+@keyframes uc-cta-attention {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.65), 0 0 0 5px rgba(59, 130, 246, 0.22);
+  }
+}
+
+@keyframes uc-table-sheen {
+  0%   { transform: translateX(-150%) skewX(-25deg); }
+  35%  { transform: translateX(300%) skewX(-25deg); }
+  100% { transform: translateX(300%) skewX(-25deg); }
+}
+
+/* ---- Filter Pills Staggered Entrance & Active Pulse ---- */
+.pill-group .pill {
+  animation: uc-row-slide-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.pill-group .pill:nth-child(1) { animation-delay: 0.04s; }
+.pill-group .pill:nth-child(2) { animation-delay: 0.09s; }
+.pill-group .pill:nth-child(3) { animation-delay: 0.14s; }
+.pill-group .pill:nth-child(4) { animation-delay: 0.19s; }
+.pill-group .pill:nth-child(5) { animation-delay: 0.24s; }
+.pill-group .pill:nth-child(6) { animation-delay: 0.29s; }
+.pill-group .pill:nth-child(7) { animation-delay: 0.34s; }
+
+.pill[aria-pressed="true"],
+.pill.is-active {
+  animation: uc-pill-active-glow 2.4s infinite !important;
+}
+
+/* ---- Table Container (Neon Top Bar + Glass Sheen + Elevation) ---- */
+.table-wrap {
+  position: relative;
+  border: 1.5px solid rgba(59, 130, 246, 0.32) !important;
+  box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.14), 0 0 0 1px rgba(59, 130, 246, 0.18) !important;
+  animation: uc-table-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+.table-wrap::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1d4ed8, #3b82f6, #f59e0b, #8b5cf6, #2563eb);
+  background-size: 300% 300%;
+  animation: uc-top-beam 3.5s ease infinite;
+  z-index: 3;
+}
+
+.table-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(59, 130, 246, 0.09) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+  animation: uc-table-sheen 6s ease-in-out infinite;
+}
+
+/* ---- Appointment Table Rows (Staggered Slide + Magnetic Hover Lift) ---- */
+.table tbody tr {
+  position: relative;
+  animation: uc-row-slide-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.25s ease,
+              box-shadow 0.25s ease !important;
+}
+
+.table tbody tr:nth-child(1) { animation-delay: 0.12s; }
+.table tbody tr:nth-child(2) { animation-delay: 0.24s; }
+.table tbody tr:nth-child(3) { animation-delay: 0.36s; }
+.table tbody tr:nth-child(4) { animation-delay: 0.48s; }
+.table tbody tr:nth-child(n+5) { animation-delay: 0.55s; }
+
+.table tbody tr:hover {
+  background: linear-gradient(90deg, rgba(219, 234, 254, 0.65), rgba(239, 246, 255, 0.9)) !important;
+  transform: translate3d(6px, -2px, 0) scale(1.005);
+  box-shadow: inset 4px 0 0 #2563eb, 0 8px 20px -6px rgba(37, 99, 235, 0.18);
+  z-index: 1;
+}
+
+/* ---- Continuous Live Breathing on Status Badges ---- */
+.badge--pending {
+  animation: uc-status-breathe 2.2s ease-in-out infinite !important;
+}
+
+.badge--reschedule_proposed {
+  animation: uc-reschedule-breathe 2.2s ease-in-out infinite !important;
+}
+
+/* ---- Action Buttons (Accept new time Pulse + Continuous Light Sweep) ---- */
+.table .col-actions .btn--primary {
+  animation: uc-cta-attention 2.4s ease-in-out infinite;
+}
+
+.table .col-actions .btn--primary::before {
+  animation: uc-card-glass-sweep 3.8s ease-in-out infinite !important;
+}
+
+.table .col-actions .btn:hover {
+  animation-play-state: paused;
+  transform: translate3d(0, -3px, 0) scale(1.06) !important;
+}
