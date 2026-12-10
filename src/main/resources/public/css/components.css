@@ -523,17 +523,17 @@ body.has-modal { overflow: hidden; }
   .skeleton::after, .btn::before { display: none; }
 }
 /* ==========================================================================
-   Major Visual Animations for Faculty Directory & All Portal Cards
+   Eye-Catching Continuous & Interactive Animations for Faculty Directory
    ========================================================================== */
 
 @keyframes uc-faculty-flip-in {
   0% {
     opacity: 0;
-    transform: perspective(900px) rotateX(14deg) translate3d(0, 34px, 0) scale(0.94);
+    transform: perspective(900px) rotateX(18deg) translate3d(0, 40px, 0) scale(0.92);
   }
   70% {
     opacity: 1;
-    transform: perspective(900px) rotateX(-2deg) translate3d(0, -4px, 0) scale(1.01);
+    transform: perspective(900px) rotateX(-3deg) translate3d(0, -6px, 0) scale(1.015);
   }
   100% {
     opacity: 1;
@@ -541,10 +541,35 @@ body.has-modal { overflow: hidden; }
   }
 }
 
-@keyframes uc-avatar-orbit {
-  0%   { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
-  70%  { box-shadow: 0 0 0 9px rgba(37, 99, 235, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+/* Continuous Zero-Gravity Levitation (Visible without hovering) */
+@keyframes uc-card-levitate {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+    box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(59, 130, 246, 0.25);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+    box-shadow: 0 18px 34px -8px rgba(37, 99, 235, 0.22), 0 0 14px rgba(59, 130, 246, 0.35);
+  }
+}
+
+/* Continuous Diagonal Glass Light Sweep across every card */
+@keyframes uc-card-glass-sweep {
+  0%   { transform: translateX(-160%) skewX(-25deg); }
+  40%  { transform: translateX(280%) skewX(-25deg); }
+  100% { transform: translateX(280%) skewX(-25deg); }
+}
+
+/* Continuous Avatar Breathing & Neon Ring */
+@keyframes uc-avatar-breathe {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.65);
+  }
+  50% {
+    transform: scale(1.1) rotate(6deg);
+    box-shadow: 0 0 0 10px rgba(37, 99, 235, 0);
+  }
 }
 
 @keyframes uc-top-beam {
@@ -553,27 +578,44 @@ body.has-modal { overflow: hidden; }
   100% { background-position: 0% 50%; }
 }
 
-/* ---- Animated Header & Filter Bar Entrance ---- */
-.page-head {
-  animation: uc-faculty-flip-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+@keyframes uc-gold-shimmer {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); transform: scale(1); }
+  50%      { box-shadow: 0 0 12px 2px rgba(245, 158, 11, 0.45); transform: scale(1.04); }
 }
 
-/* ---- All Cards (Including Faculty Directory Cards) ---- */
-.card,
+/* ---- Animated Header ---- */
+.page-head {
+  animation: uc-faculty-flip-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* ---- Faculty Directory & Portal Cards (Entrance + Continuous Wave) ---- */
+.grid > .card,
 .grid > a,
 .grid > article,
 .grid > div {
   position: relative;
   overflow: hidden;
-  animation: uc-faculty-flip-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both !important;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+  border: 1.5px solid rgba(59, 130, 246, 0.32) !important;
+  animation:
+    uc-faculty-flip-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both,
+    uc-card-levitate 4.2s ease-in-out infinite !important;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.32s ease,
               border-color 0.3s ease !important;
   will-change: transform;
 }
 
-/* Moving neon gradient accent bar at the top of every card */
-.card::before,
+/* Staggered wave timing so cards float like an ocean wave */
+.grid > *:nth-child(1) { animation-delay: 0.05s, 0.0s !important; }
+.grid > *:nth-child(2) { animation-delay: 0.13s, 0.6s !important; }
+.grid > *:nth-child(3) { animation-delay: 0.21s, 1.2s !important; }
+.grid > *:nth-child(4) { animation-delay: 0.29s, 1.8s !important; }
+.grid > *:nth-child(5) { animation-delay: 0.37s, 2.4s !important; }
+.grid > *:nth-child(6) { animation-delay: 0.45s, 3.0s !important; }
+.grid > *:nth-child(n+7) { animation-delay: 0.52s, 3.6s !important; }
+
+/* Animated Neon Top Accent Bar */
+.grid > .card::before,
 .grid > a::before,
 .grid > article::before {
   content: "";
@@ -581,65 +623,63 @@ body.has-modal { overflow: hidden; }
   top: 0;
   left: 0;
   right: 0;
-  height: 3.5px;
-  background: linear-gradient(90deg, #1d4ed8, #3b82f6, #f59e0b, #2563eb);
-  background-size: 250% 250%;
-  animation: uc-top-beam 4s ease infinite;
-  opacity: 0.75;
-  transition: height 0.25s ease, opacity 0.25s ease;
+  height: 4px;
+  background: linear-gradient(90deg, #1d4ed8, #3b82f6, #f59e0b, #8b5cf6, #2563eb);
+  background-size: 300% 300%;
+  animation: uc-top-beam 3.5s ease infinite;
+  z-index: 2;
 }
 
-/* Dramatic Hover Lift & Glow on Faculty Cards */
-.card:hover,
+/* Continuous Holographic Light Beam Sweep inside every card */
+.grid > .card::after,
+.grid > a::after,
+.grid > article::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(59, 130, 246, 0.14) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+  animation: uc-card-glass-sweep 5s ease-in-out infinite;
+}
+.grid > *:nth-child(2)::after { animation-delay: 0.8s; }
+.grid > *:nth-child(3)::after { animation-delay: 1.6s; }
+.grid > *:nth-child(4)::after { animation-delay: 2.4s; }
+.grid > *:nth-child(5)::after { animation-delay: 3.2s; }
+.grid > *:nth-child(6)::after { animation-delay: 4.0s; }
+
+/* Dramatic Hover Lift & Neon Glow */
+.grid > .card:hover,
 .grid > a:hover,
 .grid > article:hover,
 .grid > div:hover {
-  transform: translate3d(0, -10px, 0) scale(1.02) !important;
-  box-shadow: 0 22px 42px -12px rgba(15, 23, 42, 0.22),
-              0 0 0 2px rgba(37, 99, 235, 0.5) !important;
-  border-color: var(--blue-500) !important;
+  animation-play-state: paused !important;
+  transform: translate3d(0, -12px, 0) scale(1.03) !important;
+  box-shadow: 0 24px 44px -10px rgba(30, 58, 138, 0.28),
+              0 0 24px rgba(59, 130, 246, 0.45) !important;
+  border-color: #2563eb !important;
 }
 
-.card:hover::before,
-.grid > a:hover::before,
-.grid > article:hover::before {
-  height: 5px;
-  opacity: 1;
-}
-
-/* Staggered Wave Delay for Faculty Cards */
-.grid > *:nth-child(1) { animation-delay: 0.06s !important; }
-.grid > *:nth-child(2) { animation-delay: 0.14s !important; }
-.grid > *:nth-child(3) { animation-delay: 0.22s !important; }
-.grid > *:nth-child(4) { animation-delay: 0.30s !important; }
-.grid > *:nth-child(5) { animation-delay: 0.38s !important; }
-.grid > *:nth-child(6) { animation-delay: 0.46s !important; }
-.grid > *:nth-child(n+7) { animation-delay: 0.54s !important; }
-
-/* ---- Faculty Initials Avatar (IH, NA, KU, etc.) Pulse & Spin ---- */
+/* ---- Faculty Avatar (IH, NA, KU) Continuous Pulse & Rotation ---- */
 .avatar {
-  animation: uc-avatar-orbit 2.4s infinite;
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-              background-color 0.3s ease !important;
+  animation: uc-avatar-breathe 2.8s ease-in-out infinite !important;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease !important;
 }
 
-.card:hover .avatar,
-.grid > a:hover .avatar,
-.grid > article:hover .avatar {
-  transform: scale(1.18) rotate(-8deg) !important;
+.grid > *:hover .avatar {
+  transform: scale(1.22) rotate(-10deg) !important;
   background: var(--blue-600) !important;
 }
 
-/* ---- Interactive Slide on Faculty Links & Open Slots ---- */
-.card a,
-.grid > a p:last-child,
-.card p:last-child {
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
-}
-
-.card:hover p:last-child,
-.grid > a:hover p:last-child {
-  transform: translate3d(5px, 0, 0);
-  color: var(--blue-600);
-  font-weight: var(--fw-semibold);
+/* ---- Head of Department Pill Glow ---- */
+.pill--gold {
+  animation: uc-gold-shimmer 2.6s ease-in-out infinite !important;
 }
