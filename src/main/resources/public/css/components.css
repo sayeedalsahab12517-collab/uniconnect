@@ -522,3 +522,124 @@ body.has-modal { overflow: hidden; }
   .btn.is-loading::after { border-right-color: currentColor; opacity: .6; }
   .skeleton::after, .btn::before { display: none; }
 }
+/* ==========================================================================
+   Major Visual Animations for Faculty Directory & All Portal Cards
+   ========================================================================== */
+
+@keyframes uc-faculty-flip-in {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) rotateX(14deg) translate3d(0, 34px, 0) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(-2deg) translate3d(0, -4px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes uc-avatar-orbit {
+  0%   { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.55); }
+  70%  { box-shadow: 0 0 0 9px rgba(37, 99, 235, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+}
+
+@keyframes uc-top-beam {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---- Animated Header & Filter Bar Entrance ---- */
+.page-head {
+  animation: uc-faculty-flip-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+/* ---- All Cards (Including Faculty Directory Cards) ---- */
+.card,
+.grid > a,
+.grid > article,
+.grid > div {
+  position: relative;
+  overflow: hidden;
+  animation: uc-faculty-flip-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.3s ease !important;
+  will-change: transform;
+}
+
+/* Moving neon gradient accent bar at the top of every card */
+.card::before,
+.grid > a::before,
+.grid > article::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #1d4ed8, #3b82f6, #f59e0b, #2563eb);
+  background-size: 250% 250%;
+  animation: uc-top-beam 4s ease infinite;
+  opacity: 0.75;
+  transition: height 0.25s ease, opacity 0.25s ease;
+}
+
+/* Dramatic Hover Lift & Glow on Faculty Cards */
+.card:hover,
+.grid > a:hover,
+.grid > article:hover,
+.grid > div:hover {
+  transform: translate3d(0, -10px, 0) scale(1.02) !important;
+  box-shadow: 0 22px 42px -12px rgba(15, 23, 42, 0.22),
+              0 0 0 2px rgba(37, 99, 235, 0.5) !important;
+  border-color: var(--blue-500) !important;
+}
+
+.card:hover::before,
+.grid > a:hover::before,
+.grid > article:hover::before {
+  height: 5px;
+  opacity: 1;
+}
+
+/* Staggered Wave Delay for Faculty Cards */
+.grid > *:nth-child(1) { animation-delay: 0.06s !important; }
+.grid > *:nth-child(2) { animation-delay: 0.14s !important; }
+.grid > *:nth-child(3) { animation-delay: 0.22s !important; }
+.grid > *:nth-child(4) { animation-delay: 0.30s !important; }
+.grid > *:nth-child(5) { animation-delay: 0.38s !important; }
+.grid > *:nth-child(6) { animation-delay: 0.46s !important; }
+.grid > *:nth-child(n+7) { animation-delay: 0.54s !important; }
+
+/* ---- Faculty Initials Avatar (IH, NA, KU, etc.) Pulse & Spin ---- */
+.avatar {
+  animation: uc-avatar-orbit 2.4s infinite;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background-color 0.3s ease !important;
+}
+
+.card:hover .avatar,
+.grid > a:hover .avatar,
+.grid > article:hover .avatar {
+  transform: scale(1.18) rotate(-8deg) !important;
+  background: var(--blue-600) !important;
+}
+
+/* ---- Interactive Slide on Faculty Links & Open Slots ---- */
+.card a,
+.grid > a p:last-child,
+.card p:last-child {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.card:hover p:last-child,
+.grid > a:hover p:last-child {
+  transform: translate3d(5px, 0, 0);
+  color: var(--blue-600);
+  font-weight: var(--fw-semibold);
+}
