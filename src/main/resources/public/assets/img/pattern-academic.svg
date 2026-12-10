@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <title>Academic pattern</title>
+  <g fill="none" stroke="#1F5F99" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.06">
+    <!-- book -->
+    <g transform="translate(22 24)"><path d="M0 4Q9 0 18 4V22Q9 18 0 22Z"/><path d="M18 4Q27 0 36 4V22Q27 18 18 22"/></g>
+    <!-- graduation cap -->
+    <g transform="translate(134 18)"><path d="M18 2L36 10L18 18L0 10Z"/><path d="M8 14V22Q18 28 28 22V14"/><path d="M36 10V20"/></g>
+    <!-- calendar -->
+    <g transform="translate(150 128)"><rect x="0" y="4" width="30" height="26" rx="3"/><path d="M0 12H30M8 0V8M22 0V8M8 21L13 25L22 17"/></g>
+    <!-- chat bubble -->
+    <g transform="translate(30 132)"><path d="M2 4H30Q34 4 34 8V22Q34 26 30 26H16L8 33V26H2Q-2 26 -2 22V8Q-2 4 2 4Z"/><path d="M8 15H8.1M16 15H16.1M24 15H24.1"/></g>
+    <!-- small pencil + dots -->
+    <g transform="translate(92 94)"><path d="M0 18L2 10L14 -2L20 4L8 16Z M12 0L18 6"/></g>
+    <circle cx="104" cy="30" r="2"/><circle cx="196" cy="86" r="2"/><circle cx="76" cy="190" r="2"/><circle cx="20" cy="94" r="2"/>
+  </g>
+</svg>

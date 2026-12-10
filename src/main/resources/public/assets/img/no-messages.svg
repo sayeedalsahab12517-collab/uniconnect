@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" width="240" height="180" role="img" aria-label="Envelope with a chat bubble">
+  <title>No messages</title>
+  <ellipse cx="120" cy="160" rx="84" ry="10" fill="#E8F1F9"/>
+  <circle cx="44" cy="46" r="6" fill="#C9A227" opacity="0.8"/><circle cx="204" cy="132" r="5" fill="#2B7BBF" opacity="0.5"/>
+  <rect x="48" y="54" width="144" height="94" rx="12" fill="#0B1F3A" opacity="0.08" transform="translate(4 5)"/>
+  <rect x="48" y="54" width="144" height="94" rx="12" fill="#FFFFFF" stroke="#B9D0E6" stroke-width="2"/>
+  <path d="M52 62L120 112L188 62" stroke="#1F5F99" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M52 142L96 98M188 142L144 98" stroke="#B9D0E6" stroke-width="3" stroke-linecap="round"/>
+  <path d="M138 22H196Q206 22 206 32V56Q206 66 196 66H174L162 78V66H138Q128 66 128 56V32Q128 22 138 22Z" fill="#2B7BBF"/>
+  <circle cx="146" cy="44" r="4" fill="#FFFFFF"/><circle cx="167" cy="44" r="4" fill="#FFFFFF"/><circle cx="188" cy="44" r="4" fill="#FFFFFF"/>
+</svg>

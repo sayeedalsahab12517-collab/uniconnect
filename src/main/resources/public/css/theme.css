@@ -1,0 +1,119 @@
+/* ==========================================================================
+   UniConnect - theme.css (Unique "Midnight Obsidian & Electric Indigo" Palette)
+   THE ONLY file that defines colours, spacing, radii, shadows, fonts, motion.
+   ========================================================================== */
+:root {
+  /* ---- Unique Brand Palette: Midnight Obsidian, Electric Indigo & Cyber Cyan ---- */
+  --navy-900: #090D16;   /* Deep Midnight Obsidian (Navbar & Hero base) */
+  --navy-700: #171F38;   /* Twilight Cosmic Indigo (Hero gradient & active pills) */
+  --blue-600: #4338CA;   /* Electric Royal Indigo (Primary buttons & active accents) */
+  --blue-500: #6366F1;   /* Luminous Indigo-Violet (Focus rings & hover borders) */
+  --sky-100:  #EEF2FF;   /* Soft Ice-Indigo Tint (Table headers, unread rows) */
+  --ink-900:  #0F172A;   /* Crisp Slate Charcoal (Primary body text) */
+  --ink-600:  #475569;   /* Cool Graphite (Secondary text) */
+  --surface:  #FFFFFF;   /* Pure Crisp White (Cards & modals) */
+  --bg:       #F5F7FC;   /* Cool Alabaster Snow (Page background) */
+  --gold-500: #D97706;   /* Warm Solar Amber (Pinned notices & notification badges) */
+  --success:  #0D7A5F;   /* Deep Emerald Teal */
+  --warning:  #B45309;   /* Rich Amber */
+  --danger:   #BE123C;   /* Crimson Rose */
+
+  /* ---- Derived / Semantic Colours (High Contrast & Futuristic Glows) ---- */
+  --blue-700:        #3730A3;            /* Deep Indigo links (>= 7:1 contrast) */
+  --ink-500:         #5B6678;            /* Muted placeholder text */
+  --line:            #DCE2F0;            /* Subtle cool-indigo hairlines */
+  --line-strong:     #B8C2D8;            /* Crisp input borders */
+  --success-bg:      #E6F6F1;
+  --warning-bg:      #FEF3C7;
+  --danger-bg:       #FFE4E6;
+  --info-bg:         var(--sky-100);
+  --neutral-bg:      #EAEFF7;
+  --gold-bg:         #FEF3C7;
+  --gold-ink:        #78350F;
+  --on-navy:         #FFFFFF;
+  --on-navy-muted:   #CBD5E1;            /* Crisp silver-blue on dark obsidian */
+  --focus-ring:      #6366F1;
+  --focus-ring-navy: #38BDF8;            /* Electric Sky-Cyan focus ring on dark header */
+  --scrim:           rgba(9, 13, 22, 0.62);
+  --glass:           rgba(255, 255, 255, 0.09);
+  --glass-border:    rgba(129, 140, 248, 0.28);
+  --overlay-navy-90: rgba(9, 13, 22, 0.92);
+  --overlay-navy-60: rgba(23, 31, 56, 0.65);
+  --overlay-navy-0:  rgba(9, 13, 22, 0);
+  --glow-blue:       rgba(99, 102, 241, 0.16);   /* Ambient Indigo Aurora */
+  --glow-gold:       rgba(6, 182, 212, 0.12);    /* Ambient Cyber-Cyan Aurora */
+  --skeleton-a:      #E5E9F5;
+  --skeleton-b:      #F4F6FC;
+
+  /* ---- Canvas Network Colours (bg-network.js) ---- */
+  --net-node-light:  #6366F1;
+  --net-line-light:  #4338CA;
+  --net-node-navy:   #38BDF8;            /* Glowing Cyan nodes on dark hero/login */
+  --net-line-navy:   #818CF8;            /* Luminous Indigo connecting lines */
+
+  /* ---- Typography ---- */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-xs:   0.75rem;
+  --fs-sm:   0.875rem;
+  --fs-base: 1rem;
+  --fs-md:   1.125rem;
+  --fs-lg:   1.25rem;
+  --fs-xl:   1.5rem;
+  --fs-2xl:  1.875rem;
+  --fs-3xl:  2.25rem;
+  --lh-tight: 1.2;
+  --lh-base:  1.5;
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold: 600;
+  --fw-bold:    700;
+
+  /* ---- Spacing Scale (4px base) ---- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --sp-8: 4rem;
+  --gutter: 1rem;
+
+  /* ---- Radii ---- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows (Tinted with Deep Obsidian-Indigo) ---- */
+  --shadow-sm: 0 1px 3px rgba(9, 13, 22, 0.06), 0 1px 2px rgba(67, 56, 202, 0.04);
+  --shadow-md: 0 6px 16px rgba(9, 13, 22, 0.08), 0 2px 6px rgba(67, 56, 202, 0.06);
+  --shadow-lg: 0 16px 38px rgba(9, 13, 22, 0.16), 0 4px 12px rgba(67, 56, 202, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(99, 102, 241, 0.35);
+
+  /* ---- Layout ---- */
+  --content-max: 1180px;
+  --navbar-h: 64px;
+  --footer-h: 64px;
+  --z-nav: 50;
+  --z-modal: 900;
+  --z-intro: 1000;
+  --z-toast: 1100;
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-spring: cubic-bezier(0.2, 1.3, 0.4, 1);
+  --dur-fast: 120ms;
+  --dur-base: 180ms;
+  --dur-slow: 320ms;
+
+  /* ---- Imagery (relative to /css/ ; cache-busted with ?v=1) ---- */
+  --img-pattern: url("../assets/img/pattern-academic.svg?v=1");
+  --img-campus:  url("../assets/img/campus-hero.svg?v=1");
+
+  color-scheme: light;
+}
+
+@media (min-width: 768px)  { :root { --gutter: 1.5rem; } }
+@media (min-width: 1280px) { :root { --gutter: 2rem; } }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>UniConnect</title>
+  <rect width="64" height="64" rx="14" fill="#0B1F3A"/>
+  <g transform="translate(5 4) scale(.84)">
+    <path d="M14 17H26V38A6 6 0 0 0 38 38V17H50V38A18 18 0 0 1 14 38Z" fill="#2B7BBF"/>
+    <path d="M41 52L54 61L49 45Z" fill="#2B7BBF"/>
+    <path d="M32 4L60 15L32 26L4 15Z" fill="#FFFFFF"/>
+    <path d="M16 22.5V28.5Q32 36 48 28.5V22.5L32 29Z" fill="#C9D8EA"/>
+    <path d="M56 16.5V28" stroke="#C9A227" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <circle cx="56" cy="30" r="3.4" fill="#C9A227"/>
+  </g>
+</svg>

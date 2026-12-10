@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>UniConnect - Connect. Communicate. Collaborate.</title>
+  <meta name="description" content="UniConnect: book faculty appointments, send academic inquiries and read university notices.">
+  <meta name="theme-color" content="#0B1F3A">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=1">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon.png?v=1">
+  <link rel="apple-touch-icon" href="assets/img/favicon-192.png?v=1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/theme.css?v=1">
+  <link rel="stylesheet" href="css/layout.css?v=1">
+  <link rel="stylesheet" href="css/components.css?v=1">
+  <link rel="stylesheet" href="css/intro.css?v=1">
+  <script src="js/api.js?v=1" defer></script>
+  <script src="js/ui.js?v=1" defer></script>
+  <script src="js/bg-network.js?v=1" defer></script>
+  <script src="js/intro.js?v=1" defer></script>
+  <script src="js/app.js?v=1" defer></script>
+  <!-- PAGE MODULES: each registers itself with UC.pages.register(); keep them AFTER app.js -->
+  <script src="js/pages/common.js?v=1" defer></script>
+  <script src="js/pages/login.js?v=1" defer></script>
+  <script src="js/pages/dashboard.js?v=1" defer></script>
+  <script src="js/pages/directory.js?v=1" defer></script>
+  <script src="js/pages/teacher.js?v=1" defer></script>
+  <script src="js/pages/appointments.js?v=1" defer></script>
+  <script src="js/pages/inbox.js?v=1" defer></script>
+  <script src="js/pages/notices.js?v=1" defer></script>
+  <script src="js/pages/notifications.js?v=1" defer></script>
+  <script src="js/pages/schedule.js?v=1" defer></script>
+  <script src="js/pages/slots.js?v=1" defer></script>
+  <script src="js/pages/profile.js?v=1" defer></script>
+  <script src="js/pages/admin.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Intro splash: pre-rendered so it paints with the first frame. Animated by css/intro.css only;
+       js/intro.js adds skip/keyboard handling and removes it from the DOM. A CSS-only fallback hides it after 4.5s. -->
+  <div class="intro" id="uc-intro" role="dialog" aria-modal="true" aria-label="Welcome to UniConnect">
+    <svg class="intro__net" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g class="intro__net-lines">
+        <line class="intro__net-line" x1="90" y1="120" x2="260" y2="60" />
+        <line class="intro__net-line" x1="260" y1="60" x2="420" y2="150" />
+        <line class="intro__net-line" x1="420" y1="150" x2="610" y2="80" />
+        <line class="intro__net-line" x1="610" y1="80" x2="740" y2="210" />
+        <line class="intro__net-line" x1="90" y1="120" x2="150" y2="330" />
+        <line class="intro__net-line" x1="150" y1="330" x2="330" y2="450" />
+        <line class="intro__net-line" x1="330" y1="450" x2="520" y2="520" />
+        <line class="intro__net-line" x1="520" y1="520" x2="700" y2="400" />
+        <line class="intro__net-line" x1="740" y1="210" x2="700" y2="400" />
+        <line class="intro__net-line" x1="420" y1="150" x2="330" y2="450" />
+      </g>
+      <g class="intro__net-nodes">
+        <circle class="intro__net-node" cx="90" cy="120" r="4"/><circle class="intro__net-node" cx="260" cy="60" r="4"/>
+        <circle class="intro__net-node" cx="420" cy="150" r="5"/><circle class="intro__net-node" cx="610" cy="80" r="4"/>
+        <circle class="intro__net-node" cx="740" cy="210" r="4"/><circle class="intro__net-node" cx="150" cy="330" r="4"/>
+        <circle class="intro__net-node" cx="330" cy="450" r="5"/><circle class="intro__net-node" cx="520" cy="520" r="4"/>
+        <circle class="intro__net-node" cx="700" cy="400" r="4"/>
+      </g>
+    </svg>
+
+    <button type="button" class="intro__skip" id="uc-intro-skip">Skip<span class="visually-hidden"> intro</span></button>
+
+    <div class="intro__center">
+      <svg class="intro__stage" viewBox="0 0 500 300" aria-hidden="true" focusable="false">
+        <!-- connector lines: logo -> icons (scale-in, transform only) -->
+        <line class="intro__link intro__link--1" x1="210" y1="126" x2="116" y2="98" />
+        <line class="intro__link intro__link--2" x1="290" y1="126" x2="384" y2="98" />
+        <line class="intro__link intro__link--3" x1="250" y1="174" x2="250" y2="238" />
+        <!-- logo mark: outline draws (stroke-dashoffset), then fills -->
+        <g transform="translate(202 78) scale(1.5)">
+          <g class="intro__mark">
+            <path class="intro__mark-fill intro__mark-fill--u" d="M14 17H26V38A6 6 0 0 0 38 38V17H50V38A18 18 0 0 1 14 38Z"/>
+            <path class="intro__mark-fill intro__mark-fill--u" d="M41 52L54 61L49 45Z"/>
+            <path class="intro__mark-draw" pathLength="1" d="M14 17H26V38A6 6 0 0 0 38 38V17H50V38A18 18 0 0 1 14 38Z"/>
+            <path class="intro__mark-draw" pathLength="1" d="M41 52L54 61L49 45"/>
+            <path class="intro__mark-fill intro__mark-fill--cap" d="M32 4L60 15L32 26L4 15Z"/>
+            <path class="intro__mark-draw" pathLength="1" d="M32 4L60 15L32 26L4 15Z"/>
+            <path class="intro__mark-fill intro__mark-fill--tassel" d="M55 16.5H57V28H55Z"/>
+            <circle class="intro__mark-fill intro__mark-fill--tassel" cx="56" cy="30" r="3"/>
+          </g>
+        </g>
+        <!-- three icons pop in -->
+        <g class="intro__icon intro__icon--1">
+          <circle class="intro__icon-bg" cx="90" cy="90" r="26"/>
+          <rect class="intro__glyph" x="78" y="80" width="24" height="20" rx="3" fill="none"/>
+          <path class="intro__glyph" d="M78 87H102M85 77V82M95 77V82M84 94L88 98L96 90" fill="none"/>
+        </g>
+        <g class="intro__icon intro__icon--2">
+          <circle class="intro__icon-bg" cx="410" cy="90" r="26"/>
+          <path class="intro__glyph" d="M399 82Q399 79 402 79H418Q421 79 421 82V94Q421 97 418 97H408L402 103V97Q399 97 399 94Z" fill="none"/>
+          <path class="intro__glyph" d="M405 88H415" fill="none"/>
+        </g>
+        <g class="intro__icon intro__icon--3">
+          <circle class="intro__icon-bg" cx="250" cy="266" r="26"/>
+          <path class="intro__glyph" d="M250 254Q241 254 241 264V270L238 275H262L259 270V264Q259 254 250 254Z M246 279Q250 284 254 279" fill="none"/>
+        </g>
+      </svg>
+
+      <p class="intro__brand" aria-hidden="true"><span class="intro__letter">U</span><span class="intro__letter">n</span><span class="intro__letter">i</span><span class="intro__letter">C</span><span class="intro__letter">o</span><span class="intro__letter">n</span><span class="intro__letter">n</span><span class="intro__letter">e</span><span class="intro__letter">c</span><span class="intro__letter">t</span></p>
+      <p class="intro__tagline" aria-hidden="true"><span class="intro__word">Connect.</span><span class="intro__word">Communicate.</span><span class="intro__word">Collaborate.</span></p>
+      <div class="intro__loading" aria-hidden="true">
+        <div class="intro__track"><div class="intro__bar"></div></div>
+        <p class="intro__status">Preparing your academic workspace…</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-bg" aria-hidden="true"><div class="app-bg__glow"></div></div>
+
+  <div class="page" id="page">
+    <header class="site-header" id="site-header" role="banner" hidden></header>
+    <main class="main" id="main-content" tabindex="-1">
+      <div id="app" class="container" aria-live="off"></div>
+    </main>
+    <footer class="site-footer" role="contentinfo">
+      <div class="container site-footer__inner">
+        <span><span class="site-footer__tag">UniConnect</span> &middot; Connect. Communicate. Collaborate.</span>
+        <span class="site-footer__links">
+          <button type="button" class="link-button" id="replay-intro">Replay intro</button>
+          <span>&copy; 2026 UniConnect</span>
+        </span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+  <noscript><p class="container">UniConnect needs JavaScript. Please enable it to continue.</p></noscript>
+</body>
+</html>

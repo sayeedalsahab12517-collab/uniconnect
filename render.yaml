@@ -1,0 +1,18 @@
+# Render Blueprint. Persistent disks need a paid instance type (starter or higher).
+# On a free instance there is no disk: the SQLite file is lost on every restart/redeploy.
+services:
+  - type: web
+    name: uniconnect
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: UNICONNECT_DB
+        value: /app/data/uniconnect.db
+      - key: SHOW_DEMO_CREDENTIALS
+        value: "true"
+    disk:
+      name: uniconnect-data
+      mountPath: /app/data
+      sizeGB: 1

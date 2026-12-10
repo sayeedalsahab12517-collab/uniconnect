@@ -1,0 +1,126 @@
+/* ==========================================================================
+   UniConnect - intro.css
+   Cinematic splash, 4.3s total. CSS drives the whole timeline; js/intro.js only
+   adds skip/keyboard handling and removes the node. If JS never runs, the CSS
+   exit (3.8s) plus the fail-safe (4.5s) hide the overlay anyway.
+   Animates transform + opacity only (stroke-dashoffset: logo outline draw only).
+
+   Storyboard (seconds)
+     0.0-0.8  navy gradient fades in, faint network appears
+     0.8-2.0  logo outline draws then fills; "UniConnect" letters rise (staggered)
+     2.0-3.0  calendar / chat / bell pop in, connectors grow, tagline word by word
+     3.0-3.8  gold progress bar + "Preparing your academic workspace..."
+     3.8-4.3  splash slides up + fades out
+   ========================================================================== */
+
+.intro {
+  position: fixed; inset: 0; z-index: var(--z-intro);
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  background: linear-gradient(155deg, var(--navy-900) 0%, var(--navy-700) 65%, var(--blue-600) 130%);
+  color: var(--on-navy); font-family: var(--font-sans);
+  animation:
+    uc-intro-in .8s ease-out both,
+    uc-intro-exit .5s cubic-bezier(.5, 0, .75, 0) 3.8s forwards,
+    uc-intro-failsafe .01s linear 4.5s forwards;
+}
+.intro.is-finished { pointer-events: none; visibility: hidden; }
+.intro.is-skipping { animation: uc-intro-skip .25s ease-out forwards; }
+.intro.is-skipping * { animation-play-state: paused; }
+
+@keyframes uc-intro-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes uc-intro-exit { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-8%); visibility: hidden; } }
+@keyframes uc-intro-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@keyframes uc-intro-skip { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+
+/* ---- Skip button ---- */
+.intro__skip {
+  position: absolute; top: var(--sp-4); right: var(--sp-4); z-index: 2; min-height: 44px; padding: 0 var(--sp-5);
+  background: var(--glass); color: var(--on-navy); border: 1px solid var(--glass-border); border-radius: var(--radius-pill);
+  font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-semibold); cursor: pointer;
+  transition: background-color var(--dur-fast);
+}
+.intro__skip:hover { background: var(--glass-border); }
+.intro__skip:focus-visible { outline: 3px solid var(--focus-ring-navy); outline-offset: 2px; }
+
+/* ---- Faint network ---- */
+.intro__net { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.intro__net-line { stroke: var(--net-line-navy); stroke-width: 1; opacity: 0; animation: uc-fade-to .5s ease-out both; --to: .28; }
+.intro__net-node { fill: var(--net-node-navy); opacity: 0; animation: uc-fade-to .5s ease-out both; --to: .45; }
+.intro__net-line:nth-child(1) { animation-delay: .10s; } .intro__net-line:nth-child(2) { animation-delay: .17s; }
+.intro__net-line:nth-child(3) { animation-delay: .24s; } .intro__net-line:nth-child(4) { animation-delay: .31s; }
+.intro__net-line:nth-child(5) { animation-delay: .38s; } .intro__net-line:nth-child(6) { animation-delay: .45s; }
+.intro__net-line:nth-child(7) { animation-delay: .52s; } .intro__net-line:nth-child(8) { animation-delay: .59s; }
+.intro__net-line:nth-child(9) { animation-delay: .66s; } .intro__net-line:nth-child(10) { animation-delay: .73s; }
+.intro__net-node:nth-child(odd)  { animation-delay: .35s; }
+.intro__net-node:nth-child(even) { animation-delay: .55s; }
+@keyframes uc-fade-to { from { opacity: 0; } to { opacity: var(--to, 1); } }
+
+/* ---- Stage ---- */
+.intro__center { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: var(--sp-4); max-width: 100%; }
+.intro__stage { width: min(90vw, 520px, 56vh); height: auto; overflow: visible; }
+
+/* logo mark: outline draws, then fills */
+.intro__mark-draw {
+  fill: none; stroke: var(--on-navy); stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0;
+  animation: uc-draw .9s ease-in-out .8s both, uc-fade-out .3s ease-out 1.75s forwards;
+}
+@keyframes uc-draw { from { stroke-dashoffset: 1; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes uc-fade-out { from { opacity: 1; } to { opacity: 0; } }
+.intro__mark-fill { animation: uc-fill .45s ease-out 1.55s both; }
+.intro__mark-fill--u { fill: var(--blue-500); }
+.intro__mark-fill--cap { fill: var(--on-navy); animation-delay: 1.7s; }
+.intro__mark-fill--tassel { fill: var(--gold-500); animation-delay: 1.85s; }
+@keyframes uc-fill { from { opacity: 0; } to { opacity: 1; } }
+
+/* connectors grow from the logo (transform only) */
+.intro__link { stroke: var(--net-line-navy); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 5 6; transform-box: fill-box; opacity: 0.8; animation: uc-grow .3s ease-out both; }
+.intro__link--1 { transform-origin: 100% 100%; animation-delay: 2.25s; }
+.intro__link--2 { transform-origin: 0% 100%;   animation-delay: 2.55s; }
+.intro__link--3 { transform-origin: 50% 0%;    animation-delay: 2.85s; }
+@keyframes uc-grow { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: .8; } }
+
+/* icons pop in one by one */
+.intro__icon { transform-box: fill-box; transform-origin: center; animation: uc-pop-in .42s var(--ease-spring) both; }
+.intro__icon--1 { animation-delay: 2.0s; } .intro__icon--2 { animation-delay: 2.3s; } .intro__icon--3 { animation-delay: 2.6s; }
+.intro__icon-bg { fill: var(--navy-700); stroke: var(--blue-500); stroke-width: 2; }
+.intro__glyph { stroke: var(--on-navy); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes uc-pop-in { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* wordmark letters: fade up, staggered */
+.intro__brand { margin: var(--sp-3) 0 var(--sp-2); font-size: clamp(2.1rem, 8vw, 3.25rem); font-weight: var(--fw-bold); letter-spacing: .02em; line-height: 1.1; display: flex; }
+.intro__letter { display: inline-block; animation: uc-rise .5s var(--ease-out) both; }
+.intro__letter:nth-child(1)  { animation-delay: 1.30s; } .intro__letter:nth-child(2)  { animation-delay: 1.36s; }
+.intro__letter:nth-child(3)  { animation-delay: 1.42s; } .intro__letter:nth-child(4)  { animation-delay: 1.48s; }
+.intro__letter:nth-child(5)  { animation-delay: 1.54s; } .intro__letter:nth-child(6)  { animation-delay: 1.60s; }
+.intro__letter:nth-child(7)  { animation-delay: 1.66s; } .intro__letter:nth-child(8)  { animation-delay: 1.72s; }
+.intro__letter:nth-child(9)  { animation-delay: 1.78s; } .intro__letter:nth-child(10) { animation-delay: 1.84s; }
+@keyframes uc-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* tagline: word by word */
+.intro__tagline { margin: 0; font-size: clamp(1rem, 3.6vw, 1.25rem); color: var(--on-navy-muted); display: flex; flex-wrap: wrap; gap: 0 .45em; justify-content: center; }
+.intro__word { display: inline-block; animation: uc-rise .45s var(--ease-out) both; }
+.intro__word:nth-child(1) { animation-delay: 2.2s; } .intro__word:nth-child(2) { animation-delay: 2.5s; } .intro__word:nth-child(3) { animation-delay: 2.8s; }
+
+/* gold progress bar */
+.intro__loading { margin-top: var(--sp-5); width: min(78vw, 320px); animation: uc-fade-to .3s ease-out 3.0s both; }
+.intro__track { height: 4px; background: var(--glass); border-radius: var(--radius-pill); overflow: hidden; }
+.intro__bar { height: 100%; width: 100%; background: var(--gold-500); border-radius: var(--radius-pill); transform-origin: 0 50%; animation: uc-bar .8s linear 3.0s both; }
+@keyframes uc-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.intro__status { margin: var(--sp-2) 0 0; font-size: var(--fs-sm); color: var(--on-navy-muted); }
+
+/* ---- Login card reveal after the intro (class toggled on <html> by js/app.js) ---- */
+.login__card { transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+.intro-active .login__card { opacity: 0; transform: translateY(18px); }
+
+/* ---- Reduced motion: static logo + 600 ms fade only ---- */
+@media (prefers-reduced-motion: reduce) {
+  .intro { animation: uc-intro-rm .6s linear .6s forwards, uc-intro-failsafe .01s linear 4.5s forwards; }
+  .intro.is-skipping { animation: uc-intro-skip .1s linear forwards; }
+  .intro *, .intro *::before { animation: none !important; transition: none !important; }
+  .intro__net, .intro__link, .intro__icon, .intro__tagline, .intro__loading { display: none; }
+  .intro__mark-draw { opacity: 0; }
+  .login__card { transition: none; }
+  .intro-active .login__card { opacity: 1; transform: none; }
+}
+@keyframes uc-intro-rm { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
